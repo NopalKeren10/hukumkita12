@@ -1,0 +1,8 @@
+[project]
+name = "hukumkita"
+version = "1.0.0"
+description = "Asisten analisis hukum UUD 1945 berbasis RAG"
+requires-python = ">=3.11"
+
+[tool.vercel]
+entrypoint = "apps.api.main:app"

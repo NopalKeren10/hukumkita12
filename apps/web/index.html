@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HUKUMKITA – Riset Hukum &amp; Konstitusi UUD 1945</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Noto Serif", "Liberation Serif", "Times New Roman", serif;
+      --bg: #f6f4ef;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #efece4;
+      --bg-input: #fcfbf8;
+      --text: #1b2432;
+      --text-muted: #5c6574;
+      --border: #e3ded3;
+      --border-strong: #cec7b8;
+      --primary: #172e4f;
+      --primary-hover: #0f213b;
+      --primary-contrast: #ffffff;
+      --accent: #9a7738;
+      --accent-soft: rgba(154, 119, 56, 0.11);
+      --accent-border: rgba(154, 119, 56, 0.32);
+      --garnet: #8b2626;
+      --garnet-hover: #731d1d;
+      --garnet-soft: rgba(139, 38, 38, 0.08);
+      --success: #166534;
+      --success-bg: #e7f6ec;
+      --warning: #9a5b13;
+      --warning-bg: #fcf3e3;
+      --danger: #991b1b;
+      --danger-bg: #fdecec;
+      --shadow-sm: 0 1px 2px rgba(20, 32, 52, 0.04);
+      --shadow-md: 0 8px 28px rgba(20, 32, 52, 0.06);
+      --shadow-lg: 0 20px 56px rgba(15, 23, 42, 0.24);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0d131d;
+      --bg-elevated: #141d2b;
+      --bg-subtle: #1b2638;
+      --bg-input: #0f1622;
+      --text: #eae6dc;
+      --text-muted: #98a3b3;
+      --border: #253246;
+      --border-strong: #364761;
+      --primary: #2d5185;
+      --primary-hover: #3a64a1;
+      --primary-contrast: #f8fafc;
+      --accent: #cba966;
+      --accent-soft: rgba(203, 169, 102, 0.13);
+      --accent-border: rgba(203, 169, 102, 0.34);
+      --garnet: #c44b4b;
+      --garnet-hover: #b03b3b;
+      --garnet-soft: rgba(196, 75, 75, 0.14);
+      --success: #86efac;
+      --success-bg: rgba(22, 101, 52, 0.28);
+      --warning: #fcd34d;
+      --warning-bg: rgba(154, 91, 19, 0.28);
+      --danger: #fca5a5;
+      --danger-bg: rgba(153, 27, 27, 0.3);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.28);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle constitutional top hairline */
+    .constitutional-bar {
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--garnet) 0%, var(--accent) 45%, var(--primary) 100%);
+      flex: none;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary-contrast);
+      background: var(--primary);
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.1s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(0.5px);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--border);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: var(--accent-border);
+    }
+
+    .danger-button {
+      background: var(--garnet);
+      color: #fff;
+    }
+
+    .danger-button:hover:not(:disabled) {
+      background: var(--garnet-hover);
+    }
+
+    .btn-icon {
+      width: 15px;
+      height: 15px;
+      flex: none;
+    }
+
+    /* Topbar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px max(20px, calc((100% - 1040px) / 2));
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: var(--primary);
+      color: #e6d3a7;
+      border: 1px solid var(--accent-border);
+      flex: none;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .brand-text p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .topbar button {
+      padding: 8px 13px;
+      font-size: 13px;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .theme-toggle {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .theme-toggle:hover:not(:disabled) {
+      background: var(--bg-subtle);
+    }
+
+    .theme-icon {
+      width: 16px;
+      height: 16px;
+      flex: none;
+    }
+
+    :root[data-theme="dark"] .theme-icon-moon,
+    :root[data-theme="light"] .theme-icon-sun {
+      display: none;
+    }
+
+    /* Layout Container */
+    main {
+      width: min(100% - 32px, 980px);
+      margin: 28px auto 52px;
+      flex: 1;
+    }
+
+    .card {
+      padding: 24px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    h2,
+    h3,
+    h4 {
+      margin-top: 0;
+      color: var(--text);
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    /* Auth Layout */
+    .auth-shell {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+      margin: 3vh auto 0;
+    }
+
+    .auth-context {
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, var(--primary) 0%, #102038 100%);
+      color: #f4f1ea;
+      border: 1px solid rgba(203, 169, 102, 0.28);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .auth-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(203, 169, 102, 0.16);
+      border: 1px solid rgba(203, 169, 102, 0.35);
+      color: #ead39c;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .auth-context h2 {
+      color: #ffffff;
+      font-size: 24px;
+      line-height: 1.3;
+      margin: 12px 0 10px;
+    }
+
+    .auth-context p {
+      color: #cbd5e1;
+      font-size: 14px;
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .uud-quote {
+      margin: 18px 0 0;
+      padding: 14px 16px;
+      border-left: 3px solid #cba966;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .uud-quote blockquote {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15px;
+      color: #f8f5ee;
+    }
+
+    .uud-quote cite {
+      display: block;
+      margin-top: 6px;
+      font-style: normal;
+      font-size: 12px;
+      color: #d6c397;
+      font-weight: 600;
+    }
+
+    .auth-features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #dce4ef;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 16px;
+    }
+
+    .auth-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .auth-features svg {
+      width: 16px;
+      height: 16px;
+      color: #cba966;
+      flex: none;
+      margin-top: 2px;
+    }
+
+    .auth-card {
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .auth-card h2 {
+      margin-bottom: 6px;
+    }
+
+    .auth-card>.muted {
+      margin-top: 0;
+      margin-bottom: 18px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      margin-bottom: 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .auth-tabs button {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px 12px;
+      border-radius: 7px;
+      box-shadow: none;
+    }
+
+    .auth-tabs button:hover:not(:disabled) {
+      color: var(--text);
+      background: transparent;
+    }
+
+    .auth-tabs button.active {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    input[type="file"] {
+      padding: 10px;
+      border-style: dashed;
+      background: var(--bg-subtle);
+      cursor: pointer;
+    }
+
+    .error {
+      min-height: 20px;
+      color: var(--danger);
+      font-size: 13.5px;
+      font-weight: 500;
+      margin: 10px 0 0;
+    }
+
+    .success {
+      color: var(--success);
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    /* Dashboard Header */
+    .welcome {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .welcome h2 {
+      margin-bottom: 4px;
+    }
+
+    .welcome p {
+      margin: 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      flex: none;
+    }
+
+    /* Compact Account Summary Strip */
+    .account-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+    }
+
+    .account-strip-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .account-strip-title svg {
+      width: 17px;
+      height: 17px;
+      color: var(--accent);
+    }
+
+    .account-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      overflow-wrap: anywhere;
+    }
+
+    .account-details strong,
+    .account-details span {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Navigation Tabs */
+    .user-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px;
+      margin: 0 0 18px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      width: fit-content;
+    }
+
+    .user-tabs button {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 15px;
+      border-radius: 7px;
+      font-size: 13.5px;
+    }
+
+    .user-tabs button:hover:not(:disabled) {
+      color: var(--text);
+      background: var(--bg-subtle);
+    }
+
+    .user-tabs button.active {
+      background: var(--primary);
+      color: var(--primary-contrast);
+    }
+
+    /* Admin Stats & Tables */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 0 0 18px;
+    }
+
+    .stat {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--font-serif);
+      font-size: 28px;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .admin-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tbody tr:hover {
+      background: var(--bg-subtle);
+    }
+
+    td select {
+      min-width: 110px;
+      padding: 7px 10px;
+      font-size: 13.5px;
+    }
+
+    td button {
+      padding: 7px 12px;
+      font-size: 12.5px;
+    }
+
+    /* Analysis Workspace */
+    .analysis-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .analysis-header h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .analysis-header p {
+      margin: 0;
+    }
+
+    .uud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .prompt-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .prompt-suggestions-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .prompt-chip {
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .prompt-chip:hover:not(:disabled) {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--text);
+    }
+
+    .analysis-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    textarea {
+      min-height: 118px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    /* Search Results */
+    #hasilContainer {
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 16px;
+    }
+
+    .result-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .result-actions button,
+    .article-result button,
+    .saved-item button {
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+
+    .result-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      box-shadow: none;
+    }
+
+    .result-card-conclusion {
+      border-left-color: var(--accent);
+      background: linear-gradient(90deg, var(--accent-soft) 0%, var(--bg-elevated) 28%);
+    }
+
+    .result-card h3 {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .pasal-box {
+      margin: 12px 0;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      line-height: 1.6;
+    }
+
+    .pasal-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-result {
+      display: grid;
+      gap: 10px;
+    }
+
+    .article-result h4 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .article-source {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .distance-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .relevance {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .relevance-high {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .relevance-medium {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .relevance-low {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .article-result p {
+      margin: 2px 0;
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--text);
+    }
+
+    .analysis-prose {
+      white-space: pre-line;
+      line-height: 1.72;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .meta-footer {
+      margin: 14px 0 0;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .disclaimer {
+      padding: 14px 16px;
+      border: 1px solid var(--accent-border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      background: var(--warning-bg);
+      color: var(--warning);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* Saved Bookmarks & History */
+    .saved-item {
+      margin: 12px 0;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+    }
+
+    .saved-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .saved-item h4 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+    }
+
+    .saved-item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .empty-state {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      font-size: 14px;
+    }
+
+    /* Article Modal */
+    .article-dialog {
+      width: min(740px, calc(100% - 24px));
+      max-height: 86vh;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--bg-elevated);
+      color: var(--text);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .article-dialog::backdrop {
+      background: rgba(11, 17, 28, 0.65);
+      backdrop-filter: blur(2px);
+    }
+
+    .dialog-content {
+      padding: 24px;
+    }
+
+    .dialog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .dialog-header h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .dialog-meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      font-size: 13.5px;
+    }
+
+    .dialog-meta-grid p {
+      margin: 0;
+    }
+
+    .full-article-text {
+      font-family: var(--font-serif);
+      white-space: pre-wrap;
+      line-height: 1.78;
+      font-size: 15.5px;
+      max-height: 52vh;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 16px max(20px, calc((100% - 1040px) / 2));
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 820px) {
+      .auth-shell {
+        grid-template-columns: 1fr;
+        margin-top: 10px;
+      }
+
+      .auth-context {
+        padding: 22px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 12px 16px;
+      }
+
+      .brand-text h1 {
+        font-size: 17px;
+      }
+
+      .brand-text p {
+        display: none;
+      }
+
+      .topbar-actions {
+        gap: 7px;
+      }
+
+      .topbar button {
+        padding: 7px 10px;
+        font-size: 12.5px;
+      }
+
+      main {
+        width: min(100% - 24px, 980px);
+        margin: 18px auto 36px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .welcome {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .analysis-controls {
+        grid-template-columns: 1fr;
+      }
+
+      .user-tabs {
+        width: 100%;
+      }
+
+      .user-tabs button {
+        flex: 1 1 auto;
+      }
+    }
+  </style>
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem("hukumkita-theme") === "dark" ? "dark" : "light";
+  </script>
+</head>
+
+<body>
+  <div class="constitutional-bar" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v17" />
+          <path d="M5 7h14" />
+          <path d="M5 7l-2.5 5.5a3 3 0 0 0 5 0L5 7Z" />
+          <path d="M19 7l-2.5 5.5a3 3 0 0 0 5 0L19 7Z" />
+          <path d="M8 20h8" />
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>HUKUMKITA</h1>
+        <p>Asisten Riset Hukum Lokal &middot; UUD 1945 &amp; Peraturan Perundang-undangan</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="themeToggleButton" class="theme-toggle" type="button" aria-label="Aktifkan mode gelap"
+        aria-pressed="false">
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M20.1 15.1A8.5 8.5 0 0 1 8.9 3.9 8.5 8.5 0 1 0 20.1 15.1Z" />
+        </svg>
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+        </svg>
+        <span id="themeToggleLabel">Dark</span>
+      </button>
+      <div id="topbarActions" class="topbar-actions" hidden>
+        <span id="headerUser" class="user-chip"></span>
+        <button id="logoutButton" class="btn-outline" type="button">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="authView" class="auth-shell">
+      <aside class="auth-context" aria-label="Informasi konstitusional HUKUMKITA">
+        <div>
+          <span class="auth-kicker">Riset Konstitusi &amp; Hukum Lokal</span>
+          <h2>Penelusuran Norma UUD 1945 dan Peraturan Nasional </h2>
+          <p>
+            HUKUMKITA membantu menelaah keterkaitan kronologi peristiwa atau pertanyaan hak konstitusional dengan naskah
+            UUD 1945 serta undang-undang terkait secara lokal.
+          </p>
+          <div class="uud-quote">
+            <blockquote>&ldquo;Negara Indonesia adalah negara hukum.&rdquo;</blockquote>
+            <cite>Pasal 1 Ayat (3) &middot; UUD Negara Republik Indonesia Tahun 1945</cite>
+          </div>
+        </div>
+        <ul class="auth-features">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            </svg>
+            <span>Rujukan langsung pada bunyi pasal verbatim UUD 1945 dan korpus UU terindeks.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <span>Analisis kesesuaian unsur dan indikator relevansi berbasis pemrosesan lokal.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+            </svg>
+            <span>Simpan bookmark pasal, riwayat penelusuran, serta ekspor ringkasan kasus.</span>
+          </li>
+        </ul>
+      </aside>
+
+      <div class="card auth-card">
+        <h2 id="authTitle">Selamat datang</h2>
+        <p class="muted">Masuk atau buat akun untuk membuka ruang riset HUKUMKITA.</p>
+        <div class="auth-tabs" role="tablist" aria-label="Autentikasi">
+          <button id="loginTab" class="active" type="button" role="tab">Login</button>
+          <button id="registerTab" type="button" role="tab">Register</button>
+        </div>
+        <form id="loginForm">
+          <label>Email atau username
+            <input name="identifier" autocomplete="username" placeholder="nama@email.com atau username" required
+              maxlength="254">
+          </label>
+          <label>Password
+            <input name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi"
+              required maxlength="128">
+          </label>
+          <button type="submit">Masuk ke Dashboard</button>
+        </form>
+        <form id="registerForm" hidden>
+          <label>Username
+            <input name="username" autocomplete="username" placeholder="huruf, angka, titik, _ atau -" required
+              minlength="3" maxlength="32" pattern="[A-Za-z0-9_.-]+">
+          </label>
+          <label>Email
+            <input name="email" type="email" autocomplete="email" placeholder="nama@email.com" required maxlength="254">
+          </label>
+          <label>Password (minimal 8 karakter)
+            <input name="password" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter" required
+              minlength="8" maxlength="128">
+          </label>
+          <button type="submit">Buat akun</button>
+        </form>
+        <p id="authError" class="error" role="alert"></p>
+      </div>
+    </section>
+
+    <section id="dashboardView" hidden>
+      <div class="welcome">
+        <div>
+          <h2 id="welcomeTitle">Dashboard</h2>
+          <p class="muted">Ruang penelusuran hak konstitusional UUD 1945 dan peraturan perundang-undangan lokal.</p>
+        </div>
+        <span id="roleBadge" class="badge"></span>
+      </div>
+
+      <section id="userDashboard" hidden>
+        <article class="account-strip">
+          <div class="account-strip-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span>Akun Saya</span>
+          </div>
+          <div class="account-details">
+            <div>Username: <strong id="userUsername"></strong></div>
+            <div>Email: <strong id="userEmail"></strong></div>
+            <div>Terdaftar: <span id="userCreatedAt"></span></div>
+          </div>
+        </article>
+
+        <nav class="user-tabs" aria-label="Dashboard user">
+          <button class="active" type="button" data-user-panel="search">Cari Kasus</button>
+          <button type="button" data-user-panel="bookmarks">Bookmark Tersimpan</button>
+          <button type="button" data-user-panel="history">Riwayat Pencarian</button>
+        </nav>
+
+        <section id="bookmarksPanel" class="card" hidden>
+          <h3>Bookmark Tersimpan</h3>
+          <p class="muted">Kumpulan analisis kasus dan pasal UUD / UU yang Anda simpan untuk rujukan ulang.</p>
+          <div id="bookmarksList"></div>
+        </section>
+
+        <section id="historyPanel" class="card" hidden>
+          <div class="welcome">
+            <div>
+              <h3>Riwayat Pencarian</h3>
+              <p class="muted">Buka snapshot tanpa memanggil ulang model, atau jalankan ulang pencarian terbaru.</p>
+            </div>
+            <button id="clearHistoryButton" class="danger-button" type="button">Bersihkan Riwayat</button>
+          </div>
+          <div id="historyList"></div>
+        </section>
+      </section>
+
+      <section id="adminDashboard" class="admin-stack" hidden>
+        <div class="stats">
+          <article class="stat">Total Akun<strong id="totalUsers">0</strong></article>
+          <article class="stat">Admin<strong id="totalAdmins">0</strong></article>
+          <article class="stat">User<strong id="totalRegularUsers">0</strong></article>
+        </div>
+
+        <article class="card">
+          <h3>Manajemen Pengguna</h3>
+          <p class="muted">Ubah peran akun. Pendaftaran baru selalu dimulai sebagai user.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Email</th>
+                  <th>Peran</th>
+                  <th>Bergabung</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="usersTable"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Manajemen Undang-Undang</h3>
+          <p class="muted">Unggah PDF yang teksnya dapat diekstrak. Ukuran maksimal 25 MB; pasal akan langsung masuk ke
+            indeks pencarian.</p>
+          <form id="lawUploadForm">
+            <label>File UU (PDF)
+              <input id="lawFileInput" type="file" accept=".pdf,application/pdf" required>
+            </label>
+            <div>
+              <button id="lawUploadButton" type="submit">Unggah dan indeks</button>
+            </div>
+          </form>
+          <p id="lawMessage" class="muted" role="status"></p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama file</th>
+                  <th>Sumber</th>
+                  <th>Pasal terindeks</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="lawsTable"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Riset Hukum Lokal</h3>
+          <p class="muted">Admin juga dapat menguji dan menggunakan fitur penelusuran norma UUD 1945 serta analisis
+            hukum lokal.</p>
+          <button class="openAnalysisButton" type="button">Mulai analisis</button>
+        </article>
+      </section>
+
+      <section id="analysisSection" class="card" hidden>
+        <div class="analysis-header">
+          <div>
+            <h3>Penelusuran Kesesuaian Peristiwa Hukum</h3>
+            <p class="muted">Masukkan kronologi kejadian atau pertanyaan seputar hak dan norma konstitusional.</p>
+          </div>
+          <span class="uud-pill">Rujukan Utama: UUD 1945 &amp; Korpus UU</span>
+        </div>
+
+        <form id="analysisForm">
+          <textarea id="queryInput"
+            placeholder="Contoh: Warga menyampaikan pendapat di muka umum secara damai namun dibubarkan tanpa dasar hukum yang jelas"
+            required></textarea>
+
+          <div class="prompt-suggestions" aria-label="Contoh pertanyaan UUD 1945">
+            <span class="prompt-suggestions-label">Contoh topik UUD:</span>
+            <button type="button" class="prompt-chip"
+              data-sample-query="Bagaimana perlindungan hak kebebasan berserikat, berkumpul, dan mengeluarkan pendapat menurut UUD 1945?">Kebebasan
+              berpendapat</button>
+            <button type="button" class="prompt-chip"
+              data-sample-query="Apa kewajiban negara terhadap hak atas pekerjaan, penghidupan yang layak, dan jaminan sosial warga negara?">Hak
+              ekonomi &amp; sosial</button>
+            <button type="button" class="prompt-chip"
+              data-sample-query="Bagaimana jaminan pengakuan, jaminan, perlindungan, dan kepastian hukum yang adil di hadapan hukum?">Kepastian
+              hukum yang adil</button>
+          </div>
+
+          <div class="analysis-controls">
+            <label>Filter sumber UU (opsional)
+              <select id="sourceFilter">
+                <option value="">Semua sumber</option>
+              </select>
+            </label>
+            <button id="submitButton" type="submit">Cari Sekarang</button>
+          </div>
+        </form>
+
+        <div id="analysisError" class="error" role="alert"></div>
+
+        <section id="hasilContainer" hidden>
+          <div class="result-toolbar">
+            <div class="result-actions">
+              <button id="bookmarkCaseButton" type="button">Simpan Kasus</button>
+              <button id="copyResultButton" class="btn-outline" type="button">Salin Hasil</button>
+              <button id="exportTxtButton" class="btn-outline" type="button">Ekspor .txt</button>
+              <button id="exportPdfButton" class="btn-outline" type="button">Ekspor PDF</button>
+            </div>
+            <span id="resultFeedback" class="muted" role="status"></span>
+          </div>
+
+          <article id="pasalCard" class="result-card card">
+            <h3>Pasal Terkait</h3>
+            <div id="pasalList"></div>
+          </article>
+
+          <article class="result-card card">
+            <h3>Analisis Kesesuaian Unsur</h3>
+            <div id="analisisText" class="analysis-prose"></div>
+            <p id="metaInfo" class="meta-footer"></p>
+          </article>
+
+          <article class="result-card result-card-conclusion card">
+            <h3>Kesimpulan Singkat</h3>
+            <div id="conclusionText" class="analysis-prose"></div>
+          </article>
+
+          <div id="disclaimerText" class="disclaimer"></div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>HUKUMKITA &middot; Penelusuran Konstitusi UUD 1945 &amp; Peraturan Nasional</span>
+    <span>Pemrosesan riset lokal &middot; Untuk tujuan edukasi dan literatur awal</span>
+  </footer>
+
+  <dialog id="articleDialog" class="article-dialog">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <div>
+          <h2 id="articleDialogTitle">Teks Pasal Lengkap</h2>
+        </div>
+        <button id="closeArticleDialog" class="btn-outline" type="button" aria-label="Tutup">Tutup</button>
+      </div>
+      <div class="dialog-meta-grid">
+        <p><strong>Sumber:</strong> <span id="articleDialogSource"></span></p>
+        <p><strong>BAB:</strong> <span id="articleDialogChapter"></span></p>
+        <p><strong>Pasal:</strong> <span id="articleDialogNumber"></span></p>
+      </div>
+      <div id="articleDialogText" class="full-article-text"></div>
+    </div>
+  </dialog>
+
+  <script>
+    const authView = document.getElementById("authView");
+    const dashboardView = document.getElementById("dashboardView");
+    const authError = document.getElementById("authError");
+    const themeToggleButton = document.getElementById("themeToggleButton");
+    const themeToggleLabel = document.getElementById("themeToggleLabel");
+    const themeStorageKey = "hukumkita-theme";
+    let activeUser = null;
+    let latestSearchResult = null;
+
+    function updateThemeToggleButton() {
+      const isDark = document.documentElement.dataset.theme === "dark";
+      themeToggleLabel.textContent = isDark ? "Light" : "Dark";
+      themeToggleButton.setAttribute("aria-label", `Aktifkan mode ${isDark ? "terang" : "gelap"}`);
+      themeToggleButton.setAttribute("aria-pressed", String(isDark));
+    }
+
+    function toggleTheme() {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = nextTheme;
+      localStorage.setItem(themeStorageKey, nextTheme);
+      updateThemeToggleButton();
+    }
+
+    async function apiRequest(url, options = {}) {
+      const response = await fetch(url, {
+        credentials: "same-origin",
+        ...options,
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) }
+      });
+      const body = await response.text();
+      let data;
+      try {
+        data = body ? JSON.parse(body) : {};
+      } catch {
+        if (!response.ok) {
+          const message = body.trim() || response.statusText;
+          throw new Error(`Server error (${response.status}): ${message.slice(0, 200)}`);
+        }
+        throw new Error("Server mengembalikan respons yang bukan JSON valid.");
+      }
+      if (!response.ok) {
+        throw new Error((data && data.detail) || `Permintaan gagal (${response.status}).`);
+      }
+      return data;
+    }
+
+    function selectAuthMode(mode) {
+      const registering = mode === "register";
+      document.getElementById("loginForm").hidden = registering;
+      document.getElementById("registerForm").hidden = !registering;
+      document.getElementById("loginTab").classList.toggle("active", !registering);
+      document.getElementById("registerTab").classList.toggle("active", registering);
+      document.getElementById("authTitle").textContent = registering ? "Buat akun HUKUMKITA" : "Selamat datang";
+      authError.textContent = "";
+    }
+
+    function showAuth() {
+      activeUser = null;
+      latestSearchResult = null;
+      authView.hidden = false;
+      dashboardView.hidden = true;
+      document.getElementById("topbarActions").hidden = true;
+      document.getElementById("headerUser").textContent = "";
+      document.getElementById("welcomeTitle").textContent = "Dashboard";
+      document.getElementById("roleBadge").textContent = "";
+      document.getElementById("userUsername").textContent = "";
+      document.getElementById("userEmail").textContent = "";
+      document.getElementById("userCreatedAt").textContent = "";
+      document.getElementById("queryInput").value = "";
+      document.getElementById("sourceFilter").value = "";
+      document.getElementById("analysisError").textContent = "";
+      document.getElementById("resultFeedback").textContent = "";
+      document.getElementById("hasilContainer").hidden = true;
+      document.getElementById("pasalList").replaceChildren();
+      document.getElementById("analisisText").textContent = "";
+      document.getElementById("conclusionText").textContent = "";
+      document.getElementById("disclaimerText").textContent = "";
+      document.getElementById("bookmarksList").replaceChildren();
+      document.getElementById("historyList").replaceChildren();
+      const articleDialog = document.getElementById("articleDialog");
+      if (articleDialog.open) articleDialog.close();
+      selectAuthMode("login");
+    }
+
+    async function showDashboard(user) {
+      activeUser = user;
+      authError.textContent = "";
+      authView.hidden = true;
+      dashboardView.hidden = false;
+      document.getElementById("topbarActions").hidden = false;
+      document.getElementById("headerUser").textContent = user.username;
+      document.getElementById("welcomeTitle").textContent = `Halo, ${user.username}`;
+      document.getElementById("roleBadge").textContent = user.role;
+      const isAdmin = user.role === "admin";
+      document.getElementById("userDashboard").hidden = isAdmin;
+      document.getElementById("adminDashboard").hidden = !isAdmin;
+      document.getElementById("analysisSection").hidden = true;
+      document.getElementById("bookmarksPanel").hidden = true;
+      document.getElementById("historyPanel").hidden = true;
+
+      if (isAdmin) {
+        await loadAdminDashboard();
+      } else {
+        const dashboard = await apiRequest("/api/dashboard/user");
+        document.getElementById("userUsername").textContent = dashboard.user.username;
+        document.getElementById("userEmail").textContent = dashboard.user.email;
+        document.getElementById("userCreatedAt").textContent =
+          new Date(dashboard.user.created_at).toLocaleDateString("id-ID");
+        await loadArticleSources();
+        await selectUserTab("search");
+      }
+    }
+
+    async function selectUserTab(panel) {
+      document.querySelectorAll("[data-user-panel]").forEach((button) => {
+        button.classList.toggle("active", button.dataset.userPanel === panel);
+      });
+      document.getElementById("analysisSection").hidden = panel !== "search";
+      document.getElementById("bookmarksPanel").hidden = panel !== "bookmarks";
+      document.getElementById("historyPanel").hidden = panel !== "history";
+      if (panel === "bookmarks") await loadBookmarks();
+      if (panel === "history") await loadHistory();
+    }
+
+    async function loadArticleSources() {
+      const { sources } = await apiRequest("/api/v1/articles/sources");
+      const select = document.getElementById("sourceFilter");
+      select.replaceChildren(new Option("Semua sumber", ""));
+      sources.forEach((source) => select.add(new Option(source, source)));
+    }
+
+    async function loadAdminDashboard() {
+      const [dashboard, result, lawResult] = await Promise.all([
+        apiRequest("/api/dashboard/admin"),
+        apiRequest("/api/admin/users"),
+        apiRequest("/api/admin/laws")
+      ]);
+      document.getElementById("totalUsers").textContent = dashboard.total_users;
+      document.getElementById("totalAdmins").textContent = dashboard.total_admins;
+      document.getElementById("totalRegularUsers").textContent = dashboard.total_regular_users;
+      const table = document.getElementById("usersTable");
+      table.replaceChildren();
+
+      result.users.forEach((user) => {
+        const row = document.createElement("tr");
+        const username = document.createElement("td");
+        username.textContent = user.username;
+        const email = document.createElement("td");
+        email.textContent = user.email;
+        const roleCell = document.createElement("td");
+        const roleSelect = document.createElement("select");
+        roleSelect.setAttribute("aria-label", `Peran ${user.username}`);
+        ["user", "admin"].forEach((role) => {
+          const option = document.createElement("option");
+          option.value = role;
+          option.textContent = role;
+          option.selected = user.role === role;
+          roleSelect.append(option);
+        });
+        if (user.id === activeUser.id) roleSelect.disabled = true;
+        roleSelect.addEventListener("change", async () => {
+          roleSelect.disabled = true;
+          try {
+            await apiRequest(`/api/admin/users/${user.id}/role`, {
+              method: "PATCH",
+              body: JSON.stringify({ role: roleSelect.value })
+            });
+            await loadAdminDashboard();
+          } catch (error) {
+            window.alert(error.message);
+            roleSelect.value = user.role;
+          } finally {
+            roleSelect.disabled = false;
+          }
+        });
+        roleCell.append(roleSelect);
+        const createdAt = document.createElement("td");
+        createdAt.textContent = new Date(user.created_at).toLocaleDateString("id-ID");
+        const actionCell = document.createElement("td");
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "danger-button";
+        deleteButton.textContent = "Hapus";
+        if (user.id === activeUser.id) {
+          deleteButton.disabled = true;
+          deleteButton.title = "Tidak dapat menghapus akun sendiri";
+        }
+        deleteButton.addEventListener("click", async () => {
+          if (!window.confirm(`Hapus akun ${user.username} (${user.email}) beserta seluruh datanya?`)) return;
+          deleteButton.disabled = true;
+          try {
+            await apiRequest(`/api/admin/users/${user.id}`, { method: "DELETE" });
+            await loadAdminDashboard();
+          } catch (error) {
+            window.alert(error.message);
+            deleteButton.disabled = false;
+          }
+        });
+        actionCell.append(deleteButton);
+        row.append(username, email, roleCell, createdAt, actionCell);
+        table.append(row);
+      });
+
+      renderLaws(lawResult.laws);
+    }
+
+    function renderLaws(laws) {
+      const table = document.getElementById("lawsTable");
+      table.replaceChildren();
+      if (laws.length === 0) {
+        const row = document.createElement("tr");
+        const empty = document.createElement("td");
+        empty.colSpan = 4;
+        empty.className = "muted";
+        empty.textContent = "Belum ada file UU.";
+        row.append(empty);
+        table.append(row);
+        return;
+      }
+
+      laws.forEach((law) => {
+        const row = document.createElement("tr");
+        const filename = document.createElement("td");
+        filename.textContent = law.filename;
+        const source = document.createElement("td");
+        source.textContent = law.source;
+        const articles = document.createElement("td");
+        articles.textContent = law.indexed ? law.articles : "Belum terindeks";
+        const action = document.createElement("td");
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "danger-button";
+        deleteButton.textContent = "Hapus";
+        deleteButton.addEventListener("click", async () => {
+          if (!window.confirm(`Hapus ${law.source} beserta indeks pasalnya?`)) return;
+          deleteButton.disabled = true;
+          const message = document.getElementById("lawMessage");
+          message.className = "muted";
+          message.textContent = "";
+          try {
+            await apiRequest(`/api/admin/laws?filename=${encodeURIComponent(law.filename)}`, {
+              method: "DELETE"
+            });
+            message.className = "success";
+            message.textContent = `${law.source} berhasil dihapus.`;
+            await loadAdminDashboard();
+          } catch (error) {
+            message.className = "error";
+            message.textContent = error.message;
+          } finally {
+            deleteButton.disabled = false;
+          }
+        });
+        action.append(deleteButton);
+        row.append(filename, source, articles, action);
+        table.append(row);
+      });
+    }
+
+    function relevanceFor(distance) {
+      if (distance === null || distance === undefined || !Number.isFinite(Number(distance))) {
+        return { label: "Skor tidak tersedia", className: "relevance-low" };
+      }
+      const score = Number(distance);
+      if (score <= 0.62) return { label: "Sangat Relevan", className: "relevance-high" };
+      if (score <= 0.72) return { label: "Cukup Relevan", className: "relevance-medium" };
+      return { label: "Relevansi Rendah / Perlu Cek Ulang", className: "relevance-low" };
+    }
+
+    function formatDistance(distance) {
+      if (distance === null || distance === undefined || !Number.isFinite(Number(distance))) {
+        return "—";
+      }
+      return Number(distance).toFixed(3);
+    }
+
+    function renderFormattedProse(container, rawText) {
+      container.replaceChildren();
+      const text = rawText || "";
+      const parts = text.split(/(\*\*[^*\n]+\*\*)/g);
+      parts.forEach((part) => {
+        if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+          const strong = document.createElement("strong");
+          strong.textContent = part.slice(2, -2);
+          container.append(strong);
+        } else if (part) {
+          container.append(document.createTextNode(part));
+        }
+      });
+    }
+
+    function renderSearchResult(result) {
+      latestSearchResult = result;
+      document.getElementById("hasilContainer").hidden = false;
+      document.getElementById("queryInput").value = result.query || "";
+      document.getElementById("sourceFilter").value = result.filter_uu || "";
+      const feedback = document.getElementById("resultFeedback");
+      feedback.className = "muted";
+      feedback.textContent = "";
+
+      const articles = result.pasal_terkait || [];
+      const pasalList = document.getElementById("pasalList");
+      pasalList.replaceChildren();
+      document.getElementById("pasalCard").hidden = articles.length === 0;
+
+      articles.forEach((pasal) => {
+        const card = document.createElement("article");
+        card.className = "pasal-box article-result";
+        const source = document.createElement("div");
+        source.className = "article-source";
+        source.textContent = pasal.sumber || "Sumber tidak diketahui";
+        const heading = document.createElement("h4");
+        heading.textContent = `${pasal.bab} – ${pasal.pasal}`;
+        const meta = document.createElement("div");
+        meta.className = "article-meta";
+        const score = document.createElement("span");
+        score.className = "distance-pill";
+        score.textContent = `Distance: ${formatDistance(pasal.distance)}`;
+        score.title = "Jarak kosinus: semakin kecil angkanya, semakin dekat kemiripan makna dengan kronologi.";
+        const relevance = relevanceFor(pasal.distance);
+        const badge = document.createElement("span");
+        badge.className = `relevance ${relevance.className}`;
+        badge.textContent = relevance.label;
+        badge.title = score.title;
+        meta.append(score, badge);
+        const text = document.createElement("p");
+        text.textContent = pasal.teks || "";
+        const actions = document.createElement("div");
+        actions.className = "result-actions";
+        const fullTextButton = document.createElement("button");
+        fullTextButton.type = "button";
+        fullTextButton.textContent = "Lihat Pasal Lengkap";
+        fullTextButton.addEventListener("click", () => showFullArticle(pasal.id));
+        const bookmarkButton = document.createElement("button");
+        bookmarkButton.type = "button";
+        bookmarkButton.className = "btn-outline";
+        bookmarkButton.textContent = "Bookmark Pasal";
+        bookmarkButton.addEventListener("click", () => saveArticleBookmark(pasal));
+        actions.append(fullTextButton, bookmarkButton);
+        card.append(source, heading, meta, text, actions);
+        pasalList.append(card);
+      });
+
+      renderFormattedProse(document.getElementById("analisisText"), result.analisis || "");
+      renderFormattedProse(
+        document.getElementById("conclusionText"),
+        result.kesimpulan_singkat || "Belum tersedia."
+      );
+      document.getElementById("metaInfo").textContent =
+        `Status: ${result.status || "—"} · Waktu pemrosesan lokal: ${result.latency_ms ?? "—"} ms`;
+      document.getElementById("disclaimerText").textContent = result.disclaimer || "";
+    }
+
+    async function runSearch() {
+      const button = document.getElementById("submitButton");
+      const errorBox = document.getElementById("analysisError");
+      button.disabled = true;
+      button.textContent = "Sedang mencari secara lokal...";
+      errorBox.textContent = "";
+      try {
+        const result = await apiRequest("/api/v1/analyze", {
+          method: "POST",
+          body: JSON.stringify({
+            query: document.getElementById("queryInput").value,
+            filter_uu: document.getElementById("sourceFilter").value || null
+          })
+        });
+        renderSearchResult(result);
+      } catch (error) {
+        errorBox.textContent = error.message;
+      } finally {
+        button.disabled = false;
+        button.textContent = "Cari Sekarang";
+      }
+    }
+
+    async function showFullArticle(articleId) {
+      try {
+        const article = await apiRequest(`/api/v1/articles/${encodeURIComponent(articleId)}`);
+        document.getElementById("articleDialogTitle").textContent = "Teks Pasal Lengkap";
+        document.getElementById("articleDialogSource").textContent = article.sumber || "—";
+        document.getElementById("articleDialogChapter").textContent = article.bab || "—";
+        document.getElementById("articleDialogNumber").textContent = article.pasal || "—";
+        document.getElementById("articleDialogText").textContent = article.teks || "";
+        document.getElementById("articleDialog").showModal();
+      } catch (error) {
+        if (document.getElementById("analysisSection").hidden) {
+          window.alert(error.message);
+        } else {
+          document.getElementById("resultFeedback").textContent = error.message;
+        }
+      }
+    }
+
+    function serializeResult(result) {
+      const lines = [
+        "KRONOLOGI",
+        result.query || "—",
+        result.filter_uu ? `Filter UU: ${result.filter_uu}` : "Filter UU: Semua sumber",
+        "",
+        "PASAL TERKAIT"
+      ];
+      (result.pasal_terkait || []).forEach((pasal) => {
+        const relevance = relevanceFor(pasal.distance).label;
+        lines.push(
+          `${pasal.sumber || "Peraturan"} · ${pasal.bab} · ${pasal.pasal}`,
+          `Distance: ${formatDistance(pasal.distance)} — ${relevance}`,
+          pasal.teks || "",
+          ""
+        );
+      });
+      lines.push(
+        "ANALISIS",
+        result.analisis || "—",
+        "",
+        "KESIMPULAN SINGKAT",
+        result.kesimpulan_singkat || "Belum tersedia.",
+        "",
+        "DISCLAIMER",
+        result.disclaimer || ""
+      );
+      return lines.join("\n");
+    }
+
+    async function copyResult(
+      result,
+      feedback = document.getElementById("resultFeedback")
+    ) {
+      try {
+        const text = serializeResult(result);
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const fallback = document.createElement("textarea");
+          fallback.value = text;
+          fallback.setAttribute("readonly", "");
+          fallback.style.position = "fixed";
+          fallback.style.opacity = "0";
+          document.body.append(fallback);
+          fallback.select();
+          const copied = document.execCommand("copy");
+          fallback.remove();
+          if (!copied) throw new Error("Clipboard tidak tersedia di browser ini.");
+        }
+        feedback.textContent = "Tersalin!";
+        feedback.className = "success";
+      } catch (error) {
+        feedback.textContent = error.message;
+        feedback.className = "error";
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function resultFilename(result, extension) {
+      const slug = (result.query || "kasus").toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "kasus";
+      return `hukumkita-${slug}.${extension}`;
+    }
+
+    function exportTextResult(result) {
+      const blob = new Blob([serializeResult(result)], {
+        type: "text/plain;charset=utf-8"
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = resultFilename(result, "txt");
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 0);
+    }
+
+    function exportPdf(
+      result,
+      feedback = document.getElementById("resultFeedback")
+    ) {
+      let printWindow;
+      try {
+        printWindow = window.open("", "_blank");
+        if (!printWindow) {
+          throw new Error("Popup diblokir. Izinkan popup untuk menyimpan hasil sebagai PDF.");
+        }
+
+        const title = `HUKUMKITA - ${result.query || "Ringkasan Analisis"}`;
+        const content = escapeHtml(serializeResult(result));
+        printWindow.opener = null;
+        printWindow.document.open();
+        printWindow.document.write(`<!doctype html>
+          <html lang="id">
+            <head>
+              <meta charset="utf-8">
+              <meta name="viewport" content="width=device-width, initial-scale=1">
+              <title>${escapeHtml(title)}</title>
+              <style>
+                @page { size: A4; margin: 18mm; }
+                body { color: #1f2937; font: 11pt/1.6 Arial, sans-serif; }
+                h1 { color: #172e4f; font-size: 18pt; }
+                pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+              </style>
+            </head>
+            <body>
+              <h1>${escapeHtml(title)}</h1>
+              <pre>${content}</pre>
+            </body>
+          </html>`);
+        printWindow.document.close();
+        printWindow.addEventListener("afterprint", () => printWindow.close(), { once: true });
+        printWindow.focus();
+        printWindow.print();
+        feedback.className = "success";
+        feedback.textContent = "Pilih “Simpan sebagai PDF” pada dialog cetak untuk mengunduh PDF.";
+      } catch (error) {
+        if (printWindow && !printWindow.closed) printWindow.close();
+        feedback.className = "error";
+        feedback.textContent = error.message;
+      }
+    }
+
+    async function saveArticleBookmark(article) {
+      if (!latestSearchResult) return;
+      try {
+        await apiRequest("/api/bookmarks/article", {
+          method: "POST",
+          body: JSON.stringify({
+            query: latestSearchResult.query,
+            filter_uu: latestSearchResult.filter_uu,
+            article
+          })
+        });
+        const feedback = document.getElementById("resultFeedback");
+        feedback.className = "success";
+        feedback.textContent = "Pasal berhasil disimpan ke bookmark.";
+      } catch (error) {
+        const feedback = document.getElementById("resultFeedback");
+        feedback.className = "error";
+        feedback.textContent = error.message;
+      }
+    }
+
+    async function loadBookmarks() {
+      const list = document.getElementById("bookmarksList");
+      list.replaceChildren();
+      try {
+        const { bookmarks } = await apiRequest("/api/bookmarks");
+        if (bookmarks.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "Belum ada bookmark tersimpan. Simpan kasus atau pasal dari hasil penelusuran untuk rujukan cepat.";
+          list.append(empty);
+          return;
+        }
+        bookmarks.forEach((bookmark) => {
+          const item = document.createElement("article");
+          item.className = "saved-item";
+          const title = document.createElement("h4");
+          title.textContent = bookmark.title;
+          const detail = document.createElement("p");
+          detail.className = "muted";
+          detail.textContent = bookmark.kind === "case"
+            ? `Kasus: ${bookmark.data.query}`
+            : `Pasal: ${bookmark.data.article.pasal} · ${bookmark.data.article.sumber || "Peraturan"}`;
+          const articleMeta = document.createElement("div");
+          articleMeta.className = "article-meta";
+          if (bookmark.kind === "article") {
+            const article = bookmark.data.article;
+            const score = document.createElement("span");
+            score.className = "distance-pill";
+            const distance = article.distance;
+            score.textContent = `Distance: ${formatDistance(distance)}`;
+            score.title = "Jarak kosinus: semakin kecil angkanya, semakin dekat kemiripan makna dengan kronologi.";
+            const relevance = relevanceFor(distance);
+            const badge = document.createElement("span");
+            badge.className = `relevance ${relevance.className}`;
+            badge.textContent = relevance.label;
+            badge.title = score.title;
+            articleMeta.append(score, badge);
+          }
+          const itemFeedback = document.createElement("p");
+          itemFeedback.className = "muted";
+          itemFeedback.setAttribute("role", "status");
+          const actions = document.createElement("div");
+          actions.className = "saved-item-actions";
+
+          if (bookmark.kind === "case") {
+            const view = document.createElement("button");
+            view.type = "button";
+            view.textContent = "Lihat Hasil Tersimpan";
+            view.addEventListener("click", async () => {
+              await selectUserTab("search");
+              renderSearchResult(bookmark.data.result);
+            });
+            const copy = document.createElement("button");
+            copy.type = "button";
+            copy.className = "btn-outline";
+            copy.textContent = "Salin Hasil";
+            copy.addEventListener("click", () => copyResult(bookmark.data.result, itemFeedback));
+            const txt = document.createElement("button");
+            txt.type = "button";
+            txt.className = "btn-outline";
+            txt.textContent = "Ekspor .txt";
+            txt.addEventListener("click", () => exportTextResult(bookmark.data.result));
+            const pdf = document.createElement("button");
+            pdf.type = "button";
+            pdf.className = "btn-outline";
+            pdf.textContent = "Ekspor PDF";
+            pdf.addEventListener("click", () => exportPdf(bookmark.data.result, itemFeedback));
+            actions.append(view, copy, txt, pdf);
+          } else {
+            const view = document.createElement("button");
+            view.type = "button";
+            view.textContent = "Lihat Pasal Lengkap";
+            view.addEventListener("click", () => showFullArticle(bookmark.data.article.id));
+            actions.append(view);
+          }
+
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "danger-button";
+          remove.textContent = "Hapus";
+          remove.addEventListener("click", async () => {
+            try {
+              await apiRequest(`/api/bookmarks/${bookmark.id}`, { method: "DELETE" });
+              await loadBookmarks();
+            } catch (error) {
+              list.textContent = error.message;
+            }
+          });
+          actions.append(remove);
+          item.append(title, detail);
+          if (articleMeta.childElementCount) item.append(articleMeta);
+          item.append(itemFeedback, actions);
+          list.append(item);
+        });
+      } catch (error) {
+        list.textContent = error.message;
+      }
+    }
+
+    async function loadHistory() {
+      const list = document.getElementById("historyList");
+      list.replaceChildren();
+      try {
+        const { history } = await apiRequest("/api/history");
+        if (history.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "Belum ada riwayat pencarian.";
+          list.append(empty);
+          return;
+        }
+        history.forEach((entry) => {
+          const item = document.createElement("article");
+          item.className = "saved-item";
+          const title = document.createElement("h4");
+          title.textContent = entry.query;
+          const meta = document.createElement("p");
+          meta.className = "muted";
+          const distance = entry.best_distance === null
+            ? "—"
+            : Number(entry.best_distance).toFixed(3);
+          meta.textContent =
+            `${new Date(entry.created_at).toLocaleString("id-ID")} · ` +
+            `${entry.article_count} pasal · best distance ${distance}` +
+            (entry.filter_uu ? ` · ${entry.filter_uu}` : "");
+          const actions = document.createElement("div");
+          actions.className = "saved-item-actions";
+          const rerun = document.createElement("button");
+          rerun.type = "button";
+          rerun.textContent = "Cari Ulang";
+          rerun.addEventListener("click", async () => {
+            document.getElementById("queryInput").value = entry.query;
+            document.getElementById("sourceFilter").value = entry.filter_uu || "";
+            await selectUserTab("search");
+            await runSearch();
+          });
+          const view = document.createElement("button");
+          view.type = "button";
+          view.className = "btn-outline";
+          view.textContent = "Lihat Hasil Tersimpan";
+          view.addEventListener("click", async () => {
+            try {
+              const saved = await apiRequest(`/api/history/${entry.id}`);
+              await selectUserTab("search");
+              renderSearchResult(saved.snapshot);
+            } catch (error) {
+              list.textContent = error.message;
+            }
+          });
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "danger-button";
+          remove.textContent = "Hapus";
+          remove.addEventListener("click", async () => {
+            try {
+              await apiRequest(`/api/history/${entry.id}`, { method: "DELETE" });
+              await loadHistory();
+            } catch (error) {
+              list.textContent = error.message;
+            }
+          });
+          actions.append(rerun, view, remove);
+          item.append(title, meta, actions);
+          list.append(item);
+        });
+      } catch (error) {
+        list.textContent = error.message;
+      }
+    }
+
+    document.querySelectorAll("[data-sample-query]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const queryInput = document.getElementById("queryInput");
+        queryInput.value = chip.dataset.sampleQuery;
+        queryInput.focus();
+      });
+    });
+
+    document.getElementById("bookmarkCaseButton").addEventListener("click", async () => {
+      if (!latestSearchResult) return;
+      try {
+        await apiRequest("/api/bookmarks/case", {
+          method: "POST",
+          body: JSON.stringify({
+            query: latestSearchResult.query,
+            filter_uu: latestSearchResult.filter_uu,
+            snapshot: latestSearchResult
+          })
+        });
+        const feedback = document.getElementById("resultFeedback");
+        feedback.className = "success";
+        feedback.textContent = "Kasus dan hasil analisis berhasil disimpan.";
+      } catch (error) {
+        const feedback = document.getElementById("resultFeedback");
+        feedback.className = "error";
+        feedback.textContent = error.message;
+      }
+    });
+
+    document.getElementById("copyResultButton").addEventListener("click", () => {
+      if (latestSearchResult) copyResult(latestSearchResult);
+    });
+    document.getElementById("exportTxtButton").addEventListener("click", () => {
+      if (latestSearchResult) exportTextResult(latestSearchResult);
+    });
+    document.getElementById("exportPdfButton").addEventListener("click", () => {
+      if (latestSearchResult) exportPdf(latestSearchResult);
+    });
+    document.querySelectorAll("[data-user-panel]").forEach((button) => {
+      button.addEventListener("click", () => selectUserTab(button.dataset.userPanel));
+    });
+    document.getElementById("clearHistoryButton").addEventListener("click", async () => {
+      if (!window.confirm("Hapus seluruh riwayat pencarian akun ini?")) return;
+      try {
+        await apiRequest("/api/history", { method: "DELETE" });
+        await loadHistory();
+      } catch (error) {
+        document.getElementById("historyList").textContent = error.message;
+      }
+    });
+    document.getElementById("closeArticleDialog").addEventListener("click", () => {
+      document.getElementById("articleDialog").close();
+    });
+    document.getElementById("articleDialog").addEventListener("click", (event) => {
+      if (event.target === event.currentTarget) {
+        event.currentTarget.close();
+      }
+    });
+
+    document.getElementById("loginTab").addEventListener("click", () => selectAuthMode("login"));
+    document.getElementById("registerTab").addEventListener("click", () => selectAuthMode("register"));
+    document.getElementById("loginForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      authError.textContent = "";
+      const form = new FormData(event.currentTarget);
+      try {
+        const result = await apiRequest("/api/auth/login", {
+          method: "POST",
+          body: JSON.stringify({
+            identifier: form.get("identifier"),
+            password: form.get("password")
+          })
+        });
+        await showDashboard(result.user);
+      } catch (error) {
+        authError.textContent = error.message;
+      }
+    });
+    document.getElementById("registerForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      authError.textContent = "";
+      const form = new FormData(event.currentTarget);
+      try {
+        const result = await apiRequest("/api/auth/register", {
+          method: "POST",
+          body: JSON.stringify({
+            username: form.get("username"),
+            email: form.get("email"),
+            password: form.get("password")
+          })
+        });
+        await showDashboard(result.user);
+      } catch (error) {
+        authError.textContent = error.message;
+      }
+    });
+    document.getElementById("lawUploadForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const input = document.getElementById("lawFileInput");
+      const button = document.getElementById("lawUploadButton");
+      const message = document.getElementById("lawMessage");
+      const file = input.files[0];
+      if (!file) return;
+      if (file.size > 25 * 1024 * 1024) {
+        message.className = "error";
+        message.textContent = "Ukuran PDF maksimal 25 MB.";
+        return;
+      }
+
+      button.disabled = true;
+      message.className = "muted";
+      message.textContent = "Membaca dan mengindeks UU secara lokal...";
+      try {
+        const result = await apiRequest(
+          `/api/admin/laws?filename=${encodeURIComponent(file.name)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/pdf" },
+            body: file
+          }
+        );
+        form.reset();
+        message.className = "success";
+        message.textContent =
+          `${result.law.source} berhasil diindeks (${result.law.articles} pasal).`;
+        await loadAdminDashboard();
+      } catch (error) {
+        message.className = "error";
+        message.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    });
+    document.getElementById("logoutButton").addEventListener("click", async () => {
+      try {
+        await apiRequest("/api/auth/logout", { method: "POST" });
+      } finally {
+        showAuth();
+      }
+    });
+    themeToggleButton.addEventListener("click", toggleTheme);
+    updateThemeToggleButton();
+    document.querySelectorAll(".openAnalysisButton").forEach((button) => {
+      button.addEventListener("click", () => {
+        const section = document.getElementById("analysisSection");
+        section.hidden = false;
+        section.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    document.getElementById("analysisForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      await runSearch();
+    });
+
+    apiRequest("/api/auth/me")
+      .then(({ user }) => showDashboard(user))
+      .catch(showAuth);
+  </script>
+</body>
+
+</html>

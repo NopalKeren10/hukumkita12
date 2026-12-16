@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+pymysql
+openai
+sentence-transformers
+numpy
+pypdf
+python-dotenv
